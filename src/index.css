@@ -1,0 +1,22 @@
+@import "tailwindcss";
+/* Los colores corporativos (brand, whatsapp) y fuentes se definen en tailwind.config.js */
+@config "../tailwind.config.js";
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #1f2937;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #de4b75;
+    color: #ffffff;
+  }
+}

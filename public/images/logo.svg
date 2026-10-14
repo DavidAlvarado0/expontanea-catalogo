@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 90" width="420" height="90" fill="none">
+  <!-- Botanical Emblem Icon -->
+  <g transform="translate(10, 10)">
+    <circle cx="35" cy="35" r="32" fill="#1B4D3E" />
+    <circle cx="35" cy="35" r="29" stroke="#C5A059" stroke-width="1.5" stroke-dasharray="3 3" fill="none" />
+    <!-- Flower Petals / Leaves -->
+    <path d="M35 15 C38 24 45 28 45 35 C45 42 38 46 35 55 C32 46 25 42 25 35 C25 28 32 24 35 15 Z" fill="#C5A059" />
+    <path d="M15 35 C24 32 28 25 35 25 C42 25 46 32 55 35 C46 38 42 45 35 45 C28 45 24 38 15 35 Z" fill="#E8D8B0" opacity="0.9" />
+    <circle cx="35" cy="35" r="4.5" fill="#1B4D3E" stroke="#C5A059" stroke-width="1.5" />
+  </g>
+  
+  <!-- Brand Typography -->
+  <text x="92" y="38" font-family="'Playfair Display', Georgia, serif" font-size="28" font-weight="700" fill="#1B4D3E" letter-spacing="0.5">
+    EXPONTANEA
+  </text>
+  <text x="93" y="58" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#C5A059" letter-spacing="3.5">
+    FLORISTERÍA &amp; DETALLES
+  </text>
+  <text x="93" y="72" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="8.5" font-weight="500" fill="#6B7280" letter-spacing="1.5">
+    SAN MIGUEL · EL SALVADOR
+  </text>
+</svg>
+
