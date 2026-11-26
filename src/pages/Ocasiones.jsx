@@ -9,7 +9,7 @@ export default function Ocasiones() {
     <>
       <PageHeader
         title="Ocasiones"
-        subtitle="Flores para celebrar el amor, los cumpleaños, los aniversarios y la amistad. Filtra por ocasión y pide en segundos por WhatsApp."
+        subtitle="Flores para cada momento: solo porque sí, recupérate pronto, welcome baby, cumpleaños, aniversarios y graduaciones. Filtra por ocasión y pide en segundos por WhatsApp."
       />
       <CatalogView products={products} filters={SUBCATEGORIES.ocasiones} />
     </>

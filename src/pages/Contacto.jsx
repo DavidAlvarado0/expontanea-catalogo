@@ -1,6 +1,31 @@
-import { Phone, Mail, MapPin, Clock, MessageCircle, Navigation } from 'lucide-react';
+import { Phone, Mail, MapPin, Clock, Navigation, Wallet, Landmark, Banknote, CreditCard, Heart } from 'lucide-react';
 import PageHeader from '../components/PageHeader';
-import { BUSINESS_INFO, getWhatsAppGeneralUrl } from '../data/businessInfo';
+import { InstagramIcon, TikTokIcon, WhatsAppIcon } from '../components/SocialIcons';
+import { BUSINESS_INFO, WHATSAPP_BASE_URL, getWhatsAppGeneralUrl } from '../data/businessInfo';
+
+const PAYMENT_ICONS = [Landmark, Banknote, CreditCard];
+
+/** Redes activas (sin Facebook) */
+const SOCIAL_LINKS = [
+  {
+    href: BUSINESS_INFO.socials.instagram,
+    label: 'Instagram',
+    Icon: InstagramIcon,
+    className: 'bg-brand-50 text-brand hover:bg-brand hover:text-white',
+  },
+  {
+    href: BUSINESS_INFO.socials.tiktok,
+    label: 'TikTok',
+    Icon: TikTokIcon,
+    className: 'bg-gray-900 text-white hover:bg-gray-700',
+  },
+  {
+    href: WHATSAPP_BASE_URL,
+    label: 'WhatsApp',
+    Icon: WhatsAppIcon,
+    className: 'bg-whatsapp text-white hover:bg-whatsapp-hover',
+  },
+];
 
 export default function Contacto() {
   const cards = [
@@ -9,8 +34,16 @@ export default function Contacto() {
       title: 'Teléfonos',
       content: (
         <>
-          <a href={`tel:${BUSINESS_INFO.whatsappPhoneRaw}`} className="block hover:text-brand">
-            Móvil / WhatsApp: <strong className="text-gray-900">{BUSINESS_INFO.whatsappPhone}</strong>
+          <a
+            href={getWhatsAppGeneralUrl('un pedido')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block hover:text-brand"
+          >
+            Pedidos / WhatsApp: <strong className="text-gray-900">{BUSINESS_INFO.whatsappPhone}</strong>
+          </a>
+          <a href={`tel:${BUSINESS_INFO.mobilePhoneRaw}`} className="block hover:text-brand">
+            Móvil: <strong className="text-gray-900">{BUSINESS_INFO.mobilePhone}</strong>
           </a>
           <a href={`tel:${BUSINESS_INFO.localPhoneRaw}`} className="block hover:text-brand">
             Fijo: <strong className="text-gray-900">{BUSINESS_INFO.localPhone}</strong>
@@ -32,7 +65,15 @@ export default function Contacto() {
       title: 'Ubicación',
       content: (
         <>
-          <p>{BUSINESS_INFO.address}</p>
+          <a
+            href={BUSINESS_INFO.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block hover:text-brand transition-colors"
+            title="Ver ubicación en Google Maps"
+          >
+            {BUSINESS_INFO.address}
+          </a>
           <a
             href={BUSINESS_INFO.mapsUrl}
             target="_blank"
@@ -42,6 +83,28 @@ export default function Contacto() {
             <Navigation className="w-3.5 h-3.5" /> Cómo llegar
           </a>
         </>
+      ),
+    },
+    {
+      Icon: Heart,
+      title: 'Redes sociales',
+      content: (
+        <div className="flex flex-wrap gap-2.5 pt-1">
+          {SOCIAL_LINKS.map(({ href, label, Icon: SocialIcon, className }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={label}
+              title={label}
+              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold transition-colors ${className}`}
+            >
+              <SocialIcon className="w-4 h-4" />
+              {label}
+            </a>
+          ))}
+        </div>
       ),
     },
   ];
@@ -68,7 +131,7 @@ export default function Contacto() {
               rel="noopener noreferrer"
               className="mt-5 w-full inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-white py-3.5 rounded-xl font-bold shadow-md transition-colors"
             >
-              <MessageCircle className="w-5 h-5" />
+              <WhatsAppIcon className="w-5 h-5" />
               Escribir por WhatsApp
             </a>
           </div>
@@ -95,12 +158,32 @@ export default function Contacto() {
             </div>
             <dl className="mt-4 divide-y divide-gray-200">
               {BUSINESS_INFO.scheduleDetail.map(({ days, hours }) => (
-                <div key={days} className="flex justify-between py-3 text-sm">
+                <div key={days} className="flex justify-between gap-4 py-3 text-sm">
                   <dt className="text-gray-600">{days}</dt>
-                  <dd className="font-semibold text-gray-900">{hours}</dd>
+                  <dd className="font-semibold text-gray-900 text-right">{hours}</dd>
                 </div>
               ))}
             </dl>
+          </div>
+
+          <div className="bg-gray-50 border border-gray-100 rounded-2xl p-6">
+            <div className="flex items-center gap-2">
+              <Wallet className="w-5 h-5 text-brand" />
+              <h3 className="font-semibold text-gray-900 text-lg">Métodos de pago</h3>
+            </div>
+            <ul className="mt-4 space-y-3 text-sm text-gray-700">
+              {BUSINESS_INFO.paymentMethods.map((m, i) => {
+                const Icon = PAYMENT_ICONS[i] || Banknote;
+                return (
+                  <li key={m} className="flex items-start gap-3">
+                    <span className="w-8 h-8 rounded-lg bg-brand-50 text-brand flex items-center justify-center shrink-0">
+                      <Icon className="w-4 h-4" />
+                    </span>
+                    <span className="pt-1.5">{m}</span>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
 
           <div className="rounded-2xl overflow-hidden border border-gray-200 shadow-sm aspect-[4/3] lg:aspect-auto lg:h-[380px]">

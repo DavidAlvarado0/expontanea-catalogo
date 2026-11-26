@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Search, Menu, X, Flower2, MessageCircle, Phone } from 'lucide-react';
+import { Search, Menu, X, MessageCircle, Phone, ChevronDown } from 'lucide-react';
 import { BUSINESS_INFO, getWhatsAppGeneralUrl } from '../data/businessInfo';
+import { OCASIONES_MENU } from '../data/products';
 
 const NAV_LINKS = [
   { to: '/', label: 'Inicio', end: true },
-  { to: '/ocasiones', label: 'Ocasiones' },
-  { to: '/funebre', label: 'Fúnebre' },
-  { to: '/detalles', label: 'Detalles' },
-  { to: '/nosotros', label: 'Nosotros' },
+  { to: '/ocasiones', label: 'Ocasiones', children: OCASIONES_MENU },
+  { to: '/funebre', label: 'Condolencias y Fúnebre' },
+  { to: '/detalles', label: 'Detalles y Complementos' },
+  { to: '/nosotros', label: 'Sobre Nosotros' },
   { to: '/contacto', label: 'Contacto' },
 ];
 
@@ -61,6 +62,11 @@ const mobileLinkClass = ({ isActive }) =>
     isActive ? 'bg-brand text-white' : 'text-gray-700 hover:bg-brand-50 hover:text-brand'
   }`;
 
+const subLinkClass = (isActive) =>
+  `block px-4 py-2.5 text-sm transition-colors ${
+    isActive ? 'text-brand font-semibold bg-brand-50' : 'text-gray-700 hover:text-brand hover:bg-brand-50'
+  }`;
+
 export default function Navbar() {
   const location = useLocation();
   // El menú queda "abierto" solo para la ruta en que se abrió: al navegar se cierra solo.
@@ -68,6 +74,18 @@ export default function Navbar() {
   const mobileOpen = openOnPath === location.pathname;
   const setMobileOpen = (open) => setOpenOnPath(open ? location.pathname : null);
   const [scrolled, setScrolled] = useState(false);
+  const [logoError, setLogoError] = useState(false);
+
+  // Submenú "Ocasiones" en el drawer: por defecto se expande si estamos en /ocasiones
+  const [ocasionesToggle, setOcasionesToggle] = useState(null);
+  const ocasionesOpen = ocasionesToggle ?? location.pathname === '/ocasiones';
+
+  // Filtro activo (?filtro=) para resaltar la ocasión actual en los submenús
+  const activeFiltro =
+    location.pathname === '/ocasiones' ? new URLSearchParams(location.search).get('filtro') : null;
+
+  // Cierra el dropdown de escritorio (abierto por focus) tras elegir una opción
+  const closeDropdown = (e) => e.currentTarget.blur();
 
   // Texto actual de búsqueda (si estamos en /buscar) para precargar el input
   const currentQuery =
@@ -96,31 +114,25 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20 gap-4">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-3 group shrink-0" aria-label="Expontanea - Inicio">
-            <div className="w-11 h-11 rounded-full bg-brand flex items-center justify-center text-white shadow-sm transition-transform group-hover:scale-105">
-              <Flower2 className="w-6 h-6" />
-            </div>
-            <div className="flex flex-col">
-              <span className="font-serif text-2xl sm:text-[26px] font-bold tracking-tight text-gray-900 leading-none">
-                Expontanea
-              </span>
-              <span className="text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] uppercase text-brand mt-1">
-                Floristería &amp; Detalles
-              </span>
-            </div>
+          <Link to="/" className="flex items-center shrink-0" aria-label="Expontanea - Inicio">
+            {!logoError ? (
+              <img
+                src="/images/logo.png"
+                alt="Floristería Expontanea"
+                onError={() => setLogoError(true)}
+                className="h-12 md:h-14 w-auto object-contain"
+              />
+            ) : (
+              <div className="h-12 md:h-14 flex items-center px-1">
+                <span className="font-serif text-2xl sm:text-[26px] font-bold tracking-tight text-gray-900 leading-none">
+                  Expontanea
+                </span>
+              </div>
+            )}
           </Link>
 
           {/* Búsqueda (desktop) */}
           <SearchForm key={currentQuery} initialQuery={currentQuery} className="hidden md:block flex-1 max-w-sm" />
-
-          {/* Enlaces (desktop) */}
-          <nav className="hidden lg:flex items-center" aria-label="Navegación principal">
-            {NAV_LINKS.map((l) => (
-              <NavLink key={l.to} to={l.to} end={l.end} className={linkClass}>
-                {l.label}
-              </NavLink>
-            ))}
-          </nav>
 
           {/* Botón hamburguesa */}
           <button
@@ -136,6 +148,42 @@ export default function Navbar() {
 
         {/* Búsqueda (móvil) */}
         <SearchForm key={currentQuery} initialQuery={currentQuery} className="md:hidden pb-3" inputClassName="text-xs py-2" />
+
+        {/* Enlaces (desktop): segunda fila para que los nombres completos quepan sin desbordar */}
+        <nav
+          className="hidden lg:flex items-center justify-center gap-1 h-12 border-t border-gray-100"
+          aria-label="Navegación principal"
+        >
+          {NAV_LINKS.map((l) =>
+            l.children ? (
+              <div key={l.to} className="relative group">
+                <NavLink
+                  to={l.to}
+                  aria-haspopup="true"
+                  className={(state) => `${linkClass(state)} inline-flex items-center gap-1`}
+                >
+                  {l.label}
+                  <ChevronDown className="w-4 h-4 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" />
+                </NavLink>
+                <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-60 z-50 invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-opacity duration-200">
+                  <ul className="bg-white rounded-2xl shadow-xl border border-gray-100 py-2 overflow-hidden" aria-label={l.label}>
+                    {l.children.map((c) => (
+                      <li key={c.to}>
+                        <Link to={c.to} onClick={closeDropdown} className={subLinkClass(activeFiltro === c.filtro)}>
+                          {c.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ) : (
+              <NavLink key={l.to} to={l.to} end={l.end} className={linkClass}>
+                {l.label}
+              </NavLink>
+            )
+          )}
+        </nav>
       </div>
 
       {/* Drawer móvil */}
@@ -158,17 +206,61 @@ export default function Navbar() {
             </div>
 
             <nav className="py-4 space-y-1" aria-label="Navegación móvil">
-              {NAV_LINKS.map((l) => (
-                <NavLink
-                  key={l.to}
-                  to={l.to}
-                  end={l.end}
-                  onClick={() => setMobileOpen(false)}
-                  className={mobileLinkClass}
-                >
-                  {l.label}
-                </NavLink>
-              ))}
+              {NAV_LINKS.map((l) =>
+                l.children ? (
+                  <div key={l.to}>
+                    <div className="flex items-center gap-1">
+                      <NavLink
+                        to={l.to}
+                        onClick={() => setMobileOpen(false)}
+                        className={(state) => `flex-1 ${mobileLinkClass(state)}`}
+                      >
+                        {l.label}
+                      </NavLink>
+                      <button
+                        type="button"
+                        onClick={() => setOcasionesToggle(!ocasionesOpen)}
+                        className="p-3 rounded-xl text-gray-500 hover:text-brand hover:bg-brand-50 transition-colors"
+                        aria-expanded={ocasionesOpen}
+                        aria-controls="mobile-submenu-ocasiones"
+                        aria-label={ocasionesOpen ? 'Ocultar ocasiones' : 'Mostrar ocasiones'}
+                      >
+                        <ChevronDown
+                          className={`w-4 h-4 transition-transform duration-200 ${ocasionesOpen ? 'rotate-180' : ''}`}
+                        />
+                      </button>
+                    </div>
+                    {ocasionesOpen && (
+                      <ul
+                        id="mobile-submenu-ocasiones"
+                        className="mt-1 ml-4 pl-2 border-l-2 border-brand-100 space-y-0.5"
+                      >
+                        {l.children.map((c) => (
+                          <li key={c.to}>
+                            <Link
+                              to={c.to}
+                              onClick={() => setMobileOpen(false)}
+                              className={`rounded-lg ${subLinkClass(activeFiltro === c.filtro)}`}
+                            >
+                              {c.label}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                ) : (
+                  <NavLink
+                    key={l.to}
+                    to={l.to}
+                    end={l.end}
+                    onClick={() => setMobileOpen(false)}
+                    className={mobileLinkClass}
+                  >
+                    {l.label}
+                  </NavLink>
+                )
+              )}
             </nav>
 
             <div className="mt-auto pt-6 border-t border-gray-100 space-y-3">
@@ -182,11 +274,11 @@ export default function Navbar() {
                 Escribir por WhatsApp
               </a>
               <a
-                href={`tel:${BUSINESS_INFO.localPhoneRaw}`}
+                href={`tel:${BUSINESS_INFO.whatsappPhoneRaw}`}
                 className="w-full flex items-center justify-center gap-2 bg-gray-100 hover:bg-gray-200 text-gray-700 py-2.5 rounded-xl text-xs font-semibold"
               >
                 <Phone className="w-3.5 h-3.5 text-brand" />
-                Llamar: {BUSINESS_INFO.localPhone}
+                Llamar: {BUSINESS_INFO.whatsappPhone}
               </a>
             </div>
           </aside>

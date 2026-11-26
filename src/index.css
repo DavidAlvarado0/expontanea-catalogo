@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 /* Los colores corporativos (brand, whatsapp) y fuentes se definen en tailwind.config.js */
 @config "../tailwind.config.js";

@@ -1,22 +1,26 @@
 export const BUSINESS_INFO = {
-  name: "Floristería Expontanea",
+  name: "Expontanea - FLORISTERÍA & DETALLES",
+  shortName: "Expontanea",
   tagline: "Detalles que nacen del corazón",
   slogan: "Diseño floral exclusivo y detalles que tocan el corazón",
   city: "San Miguel, El Salvador",
-  address: "Av. Roosevelt Sur, Entre 7a y 9a Calle Poniente, San Miguel, El Salvador",
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Av.+Roosevelt+Sur+San+Miguel+El+Salvador",
-  mapsEmbed: "https://www.google.com/maps?q=Av.+Roosevelt+Sur,+San+Miguel,+El+Salvador&output=embed",
-  localPhone: "+503 2600-0000",
-  localPhoneRaw: "+50326000000",
-  whatsappPhone: "+503 7000-0000",
-  whatsappPhoneRaw: "+50370000000",
-  whatsappNumber: "50370000000", // Número sin símbolos para wa.me
-  email: "contacto@expontanea.com",
-  schedule: "Lun - Sáb: 7:30 AM - 6:30 PM | Dom: 8:00 AM - 2:00 PM",
+  address: "Residencial Los Pinos, Avenida Los Ángeles, Casa 2-3, San Miguel, El Salvador",
+  // Enlace oficial de la ubicación exacta en Google Maps
+  mapsUrl: "https://maps.app.goo.gl/sHkijqcmZZnDEVr1A",
+  mapsEmbed:
+    "https://www.google.com/maps?q=Residencial+Los+Pinos,+Avenida+Los+Angeles,+San+Miguel,+El+Salvador&output=embed",
+  // Teléfono / WhatsApp de pedidos
+  whatsappPhone: "+503 7528-9962",
+  whatsappPhoneRaw: "+50375289962",
+  whatsappNumber: "50375289962", // Número sin símbolos para wa.me
+  // Teléfonos secundarios
+
+  email: "expontaneasm@gmail.com",
+  schedule: "Lun - Vie: 8:00 AM - 4:00 PM | Sáb: 8:00 AM - 12:00 PM | Dom: Solo envíos",
   scheduleDetail: [
-    { days: "Lunes a Viernes", hours: "7:30 AM - 6:30 PM" },
-    { days: "Sábado", hours: "7:30 AM - 6:30 PM" },
-    { days: "Domingo", hours: "8:00 AM - 2:00 PM" },
+    { days: "Lunes a Viernes", hours: "8:00 AM - 4:00 PM" },
+    { days: "Sábado", hours: "8:00 AM - 12:00 PM" },
+    { days: "Domingo", hours: "Solo envíos (Tienda cerrada)" },
   ],
   coverage: [
     "San Miguel Centro",
@@ -28,17 +32,20 @@ export const BUSINESS_INFO = {
     "Chinameca",
     "El Tránsito",
   ],
+  // Redes activas (no hay cuenta de Facebook)
   socials: {
-    facebook: "https://facebook.com/floristeriaexpontanea",
-    instagram: "https://instagram.com/floristeriaexpontanea",
-    tiktok: "https://tiktok.com/@floristeriaexpontanea",
+    instagram: "https://www.instagram.com/expontanea_san_miguel/",
+    tiktok: "https://www.tiktok.com/@expontanea.san.mi",
   },
   paymentMethods: [
     "Transferencia bancaria (Banco Agrícola, BAC, Cuscatlán)",
     "Efectivo contra entrega",
-    "Enlace de pago con tarjeta (Visa / Mastercard)",
+    "Link de Pago (Wompi) / Tarjeta (Visa/Mastercard)",
   ],
 };
+
+/** URL base de WhatsApp de pedidos (sin mensaje): https://wa.me/50375289962 */
+export const WHATSAPP_BASE_URL = `https://wa.me/${BUSINESS_INFO.whatsappNumber}`;
 
 /**
  * Genera la URL oficial de pedido por WhatsApp
@@ -52,7 +59,7 @@ export function getWhatsAppOrderUrl(productName, price, customNote = "") {
   if (customNote) {
     message += ` - ${customNote}`;
   }
-  return `https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  return `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(message)}`;
 }
 
 /**
@@ -60,5 +67,5 @@ export function getWhatsAppOrderUrl(productName, price, customNote = "") {
  */
 export function getWhatsAppGeneralUrl(topic = "consulta general") {
   const message = `Hola Floristería Expontanea, me gustaría recibir asesoría personalizada sobre ${topic}.`;
-  return `https://wa.me/${BUSINESS_INFO.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  return `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(message)}`;
 }
