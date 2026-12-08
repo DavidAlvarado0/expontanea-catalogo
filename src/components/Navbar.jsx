@@ -112,7 +112,7 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20 gap-4">
+        <div className="flex items-center justify-between h-24 md:h-36 gap-4">
           {/* Logo */}
           <Link to="/" className="flex items-center shrink-0" aria-label="Expontanea - Inicio">
             {!logoError ? (
@@ -120,10 +120,10 @@ export default function Navbar() {
                 src="/images/logo.png"
                 alt="Floristería Expontanea"
                 onError={() => setLogoError(true)}
-                className="h-12 md:h-14 w-auto object-contain"
+                className="h-24 md:h-36 w-auto object-contain"
               />
             ) : (
-              <div className="h-12 md:h-14 flex items-center px-1">
+              <div className="h-24 md:h-36 flex items-center px-1">
                 <span className="font-serif text-2xl sm:text-[26px] font-bold tracking-tight text-gray-900 leading-none">
                   Expontanea
                 </span>

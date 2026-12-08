@@ -10,6 +10,34 @@
 const unsplash = (id, w = 800) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 
+/** Genera entradas locales numeradas para una serie de imágenes en /images/<folder>/ */
+const buildLocalCatalogSeries = ({
+  startId,
+  count,
+  folder,
+  titlePrefix,
+  subcategoria,
+  etiqueta,
+  descripcion,
+}) =>
+  Array.from({ length: count }, (_, idx) => {
+    const num = idx + 1;
+    const nombre = `${titlePrefix} #${num}`;
+    return {
+      id: startId + idx,
+      name: nombre,
+      nombre,
+      precio: 0,
+      categoria: "ocasiones",
+      subcategoria,
+      imagen: `/images/${folder}/${folder}-${num}.png`,
+      descripcion,
+      etiqueta,
+      popular: num === 1,
+      detalles: ["Arreglo floral fresco", "Tarjeta dedicatoria gratis"],
+    };
+  });
+
 export const PRODUCTS = [
   // ───────────────────────── AMISTAD (LOCAL) ─────────────────────────
   {
@@ -171,93 +199,51 @@ export const PRODUCTS = [
     detalles: ["Arreglo floral fresco", "Tarjeta dedicatoria gratis"],
   },
 
-  // ───────────────────────── OCASIONES ─────────────────────────
-  {
-    id: 1,
-    nombre: "Docena de Rosas Rojas Premium",
-    precio: 45.0,
-    categoria: "ocasiones",
-    subcategoria: "Aniversario",
-    imagen: unsplash("1494972308805-463bc619d34e"),
-    descripcion:
-      "Doce rosas rojas de exportación seleccionadas una a una, con follaje fino y envoltura de lujo.",
-    etiqueta: "Más vendido",
-    popular: true,
-    detalles: ["12 rosas rojas de tallo largo", "Envoltura premium con lazo", "Tarjeta dedicatoria gratis"],
-  },
-  {
-    id: 2,
-    nombre: "Corazón Floral Multicolor",
-    precio: 58.0,
-    categoria: "ocasiones",
-    subcategoria: "Solo porque sí",
-    imagen: unsplash("1526047932273-341f2a7631f9"),
-    descripcion:
-      "Diseño en forma de corazón con rosas, claveles y flores de temporada en tonos alegres.",
-    etiqueta: "Romántico",
-    popular: true,
-    detalles: ["Base en forma de corazón", "Flores mixtas de temporada", "Ideal para sorprender"],
-  },
-  {
-    id: 3,
-    nombre: "Rosa Roja Única en Florero",
-    precio: 15.0,
-    categoria: "ocasiones",
-    subcategoria: "Solo porque sí",
-    imagen: unsplash("1496062031456-07b8f162a322"),
-    descripcion: "Una rosa roja de exportación en florero de cristal: un detalle sencillo y elegante.",
-    etiqueta: "Detalle express",
-    popular: false,
-    detalles: ["1 rosa premium", "Florero de cristal", "Entrega el mismo día"],
-  },
-  {
-    id: 4,
-    nombre: "Girasoles Radiantes",
-    precio: 35.0,
-    categoria: "ocasiones",
+  // ───────────────────────── CUMPLEAÑOS (LOCAL) ─────────────────────────
+  ...buildLocalCatalogSeries({
+    startId: 35,
+    count: 19,
+    folder: "cumpleanos",
+    titlePrefix: "Arreglo Cumpleaños",
     subcategoria: "Cumpleaños",
-    imagen: unsplash("1470509037663-253afd7f0f51"),
-    descripcion: "Ramo de girasoles frescos que transmite alegría y energía para celebrar un año más.",
-    etiqueta: "Alegre",
-    popular: true,
-    detalles: ["6 girasoles frescos", "Follaje verde selecto", "Envoltura kraft artesanal"],
-  },
-  {
-    id: 5,
-    nombre: "Arreglo Jardín de Cumpleaños",
-    precio: 42.0,
-    categoria: "ocasiones",
-    subcategoria: "Cumpleaños",
-    imagen: unsplash("1533616688419-b7a585564566"),
-    descripcion: "Arreglo en florero con rosas, snapdragons y flores silvestres en tonos cálidos.",
-    etiqueta: "Festivo",
-    popular: false,
-    detalles: ["Florero de vidrio incluido", "Flores mixtas de temporada", "Tarjeta de cumpleaños"],
-  },
-  {
-    id: 6,
-    nombre: "Ramo de Peonías Rosadas",
-    precio: 65.0,
-    categoria: "ocasiones",
-    subcategoria: "Aniversario",
-    imagen: unsplash("1582794543139-8ac9cb0f7b11"),
-    descripcion: "Exclusivo ramo de peonías rosadas, símbolo de amor duradero y prosperidad.",
-    etiqueta: "Exclusivo",
-    popular: true,
-    detalles: ["Peonías importadas", "Envoltura de papel seda", "Lazo de satén"],
-  },
-  {
-    id: 7,
-    nombre: "Bouquet Romántico Pastel",
-    precio: 52.0,
-    categoria: "ocasiones",
-    subcategoria: "Aniversario",
-    imagen: unsplash("1533038590840-1cde6e668a91"),
-    descripcion: "Rosas de jardín en tonos crema y rosa, arregladas en florero para celebrar su historia.",
-    etiqueta: "Aniversario",
-    popular: false,
-    detalles: ["Rosas de jardín", "Florero incluido", "Dedicatoria personalizada"],
-  },
+    etiqueta: "Cumpleaños",
+    descripcion: "Arreglo floral especial para celebrar cumpleaños.",
+  }),
+
+  // ───────────────────────── FLORES AMARILLAS (LOCAL) ─────────────────────────
+  ...buildLocalCatalogSeries({
+    startId: 54,
+    count: 11,
+    folder: "flores-amarillas",
+    titlePrefix: "Flores Amarillas",
+    subcategoria: "Flores Amarillas",
+    etiqueta: "Flores Amarillas",
+    descripcion: "Arreglo especial de flores amarillas para regalar alegría.",
+  }),
+
+  // ───────────────────────── MAMÁ (LOCAL) ─────────────────────────
+  ...buildLocalCatalogSeries({
+    startId: 65,
+    count: 17,
+    folder: "mama",
+    titlePrefix: "Arreglo para Mamá",
+    subcategoria: "Mamá",
+    etiqueta: "Mamá",
+    descripcion: "Arreglo floral especial para consentir a mamá.",
+  }),
+
+  // ───────────────────────── NOVIA (LOCAL) ─────────────────────────
+  ...buildLocalCatalogSeries({
+    startId: 82,
+    count: 8,
+    folder: "novia",
+    titlePrefix: "Arreglo para Novia",
+    subcategoria: "Novia",
+    etiqueta: "Novia",
+    descripcion: "Arreglo floral romántico especial para tu novia.",
+  }),
+
+  // ───────────────────────── OCASIONES (SIN DATA LOCAL AÚN) ─────────────────────────
   {
     id: 8,
     nombre: "Tulipanes de Pronta Recuperación",
@@ -269,18 +255,6 @@ export const PRODUCTS = [
     etiqueta: "Buenos deseos",
     popular: false,
     detalles: ["10 tulipanes", "Envoltura transparente", "Lazo decorativo"],
-  },
-  {
-    id: 9,
-    nombre: "Bouquet Silvestre Kraft",
-    precio: 30.0,
-    categoria: "ocasiones",
-    subcategoria: "Solo porque sí",
-    imagen: unsplash("1520763185298-1b434c919102"),
-    descripcion: "Bouquet campestre con girasol, flores silvestres y eucalipto en envoltura kraft.",
-    etiqueta: "Natural",
-    popular: true,
-    detalles: ["Flores silvestres", "Eucalipto aromático", "Etiqueta para mensaje"],
   },
   {
     id: 21,
@@ -453,6 +427,9 @@ export const SUBCATEGORIES = {
     "Cumpleaños",
     "Aniversario",
     "Graduación",
+    "Mamá",
+    "Flores Amarillas",
+    "Novia",
   ],
   funebre: ["Coronas", "Cruces", "Arreglos sobrios"],
   detalles: ["Chocolates", "Peluches", "Globos"],
