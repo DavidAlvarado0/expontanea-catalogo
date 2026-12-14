@@ -16,9 +16,11 @@ const buildLocalCatalogSeries = ({
   count,
   folder,
   titlePrefix,
+  categoria = "ocasiones",
   subcategoria,
   etiqueta,
   descripcion,
+  keywords = "",
 }) =>
   Array.from({ length: count }, (_, idx) => {
     const num = idx + 1;
@@ -28,11 +30,12 @@ const buildLocalCatalogSeries = ({
       name: nombre,
       nombre,
       precio: 0,
-      categoria: "ocasiones",
+      categoria,
       subcategoria,
       imagen: `/images/${folder}/${folder}-${num}.png`,
       descripcion,
       etiqueta,
+      keywords,
       popular: num === 1,
       detalles: ["Arreglo floral fresco", "Tarjeta dedicatoria gratis"],
     };
@@ -208,6 +211,7 @@ export const PRODUCTS = [
     subcategoria: "Cumpleaños",
     etiqueta: "Cumpleaños",
     descripcion: "Arreglo floral especial para celebrar cumpleaños.",
+    keywords: "cumple fiesta celebracion regalo rosas flores ramo bouquet",
   }),
 
   // ───────────────────────── FLORES AMARILLAS (LOCAL) ─────────────────────────
@@ -219,6 +223,7 @@ export const PRODUCTS = [
     subcategoria: "Flores Amarillas",
     etiqueta: "Flores Amarillas",
     descripcion: "Arreglo especial de flores amarillas para regalar alegría.",
+    keywords: "girasoles girasol amarillo amarillas ramo rosas sol alegria",
   }),
 
   // ───────────────────────── MAMÁ (LOCAL) ─────────────────────────
@@ -230,6 +235,7 @@ export const PRODUCTS = [
     subcategoria: "Mamá",
     etiqueta: "Mamá",
     descripcion: "Arreglo floral especial para consentir a mamá.",
+    keywords: "madre mami dia de la madre regalo rosas flores ramo",
   }),
 
   // ───────────────────────── NOVIA (LOCAL) ─────────────────────────
@@ -241,119 +247,33 @@ export const PRODUCTS = [
     subcategoria: "Novia",
     etiqueta: "Novia",
     descripcion: "Arreglo floral romántico especial para tu novia.",
+    keywords: "pareja amor romance enamorados rosas rojas ramo regalo",
   }),
 
-  // ───────────────────────── OCASIONES (SIN DATA LOCAL AÚN) ─────────────────────────
-  {
-    id: 8,
-    nombre: "Tulipanes de Pronta Recuperación",
-    precio: 38.0,
-    categoria: "ocasiones",
-    subcategoria: "Recupérate Pronto",
-    imagen: unsplash("1561181286-d3fee7d55364"),
-    descripcion: "Fresco ramo de tulipanes rosados para llevar ánimo y buenos deseos de una pronta recuperación.",
-    etiqueta: "Buenos deseos",
-    popular: false,
-    detalles: ["10 tulipanes", "Envoltura transparente", "Lazo decorativo"],
-  },
-  {
-    id: 21,
-    nombre: "Arreglo Welcome Baby",
-    precio: 40.0,
-    categoria: "ocasiones",
-    subcategoria: "Welcome Baby",
-    imagen: unsplash("1582794543139-8ac9cb0f7b11"),
-    descripcion: "Arreglo en tonos pastel para dar la bienvenida al nuevo integrante de la familia.",
-    etiqueta: "Bienvenida",
-    popular: true,
-    detalles: ["Flores en tonos pastel", "Detalle para bebé incluido", "Tarjeta de felicitación"],
-  },
-  {
-    id: 22,
-    nombre: "Ramo de Graduación Triunfal",
-    precio: 36.0,
-    categoria: "ocasiones",
+  // ───────────────────────── GRADUACIÓN (LOCAL) ─────────────────────────
+  ...buildLocalCatalogSeries({
+    startId: 90,
+    count: 10,
+    folder: "graduacion",
+    titlePrefix: "Arreglo de Graduación",
     subcategoria: "Graduación",
-    imagen: unsplash("1470509037663-253afd7f0f51"),
-    descripcion: "Ramo alegre de girasoles y flores de temporada para celebrar un logro importante.",
-    etiqueta: "Logro",
-    popular: false,
-    detalles: ["Girasoles y flores de temporada", "Lazo con colores a elección", "Tarjeta de felicitación"],
-  },
+    etiqueta: "Graduación",
+    descripcion: "Arreglo floral especial para celebrar graduaciones.",
+    keywords: "graduado graduada logro titulo diploma girasoles rosas ramo",
+  }),
 
-  // ───────────────────────── FÚNEBRE ─────────────────────────
-  {
-    id: 10,
-    nombre: "Corona de Rosas Blancas",
-    precio: 85.0,
+  // ───────────────────────── FÚNEBRE (LOCAL) ─────────────────────────
+  ...buildLocalCatalogSeries({
+    startId: 100,
+    count: 10,
+    folder: "funebre",
+    titlePrefix: "Arreglo Fúnebre",
     categoria: "funebre",
-    subcategoria: "Coronas",
-    imagen: unsplash("1597848212624-a19eb35e2651"),
-    descripcion: "Corona solemne elaborada con rosas blancas y follaje, símbolo de paz y respeto.",
+    subcategoria: "Fúnebre",
     etiqueta: "Condolencias",
-    popular: true,
-    detalles: ["Base de corona con pedestal", "Cinta con mensaje impreso", "Entrega prioritaria en funerarias"],
-  },
-  {
-    id: 11,
-    nombre: "Corona de Crisantemos",
-    precio: 75.0,
-    categoria: "funebre",
-    subcategoria: "Coronas",
-    imagen: unsplash("1460039230329-eb070fc6c77c"),
-    descripcion: "Corona tradicional de crisantemos blancos, de larga duración y diseño sobrio.",
-    etiqueta: "Tradicional",
-    popular: false,
-    detalles: ["Crisantemos blancos", "Pedestal incluido", "Cinta personalizada"],
-  },
-  {
-    id: 12,
-    nombre: "Cruz Floral de Margaritas",
-    precio: 90.0,
-    categoria: "funebre",
-    subcategoria: "Cruces",
-    imagen: unsplash("1508784411316-02b8cd4d3a3a"),
-    descripcion: "Cruz floral con margaritas y flores blancas, un homenaje de fe y esperanza.",
-    etiqueta: "Homenaje",
-    popular: true,
-    detalles: ["Estructura en forma de cruz", "Flores blancas frescas", "Soporte de pie"],
-  },
-  {
-    id: 13,
-    nombre: "Cruz Eterna Blanca",
-    precio: 110.0,
-    categoria: "funebre",
-    subcategoria: "Cruces",
-    imagen: unsplash("1548094990-c16ca90f1f0d"),
-    descripcion: "Cruz de gran formato con flores blancas seleccionadas para despedidas memorables.",
-    etiqueta: "Gran formato",
-    popular: false,
-    detalles: ["Altura aprox. 1.20 m", "Flores blancas premium", "Cinta de condolencia"],
-  },
-  {
-    id: 14,
-    nombre: "Arreglo de Lirios en Calma",
-    precio: 60.0,
-    categoria: "funebre",
-    subcategoria: "Arreglos sobrios",
-    imagen: unsplash("1502977249166-824b3a8a4d6d"),
-    descripcion: "Arreglo sobrio con lirios, ideal para acompañar a la familia en momentos difíciles.",
-    etiqueta: "Sobrio",
-    popular: false,
-    detalles: ["Lirios frescos", "Base decorativa", "Tarjeta de condolencia"],
-  },
-  {
-    id: 15,
-    nombre: "Arreglo de Condolencias Sereno",
-    precio: 55.0,
-    categoria: "funebre",
-    subcategoria: "Arreglos sobrios",
-    imagen: unsplash("1563241527-3004b7be0ffd"),
-    descripcion: "Rosas en tonos crema y blanco con follaje suave para expresar acompañamiento.",
-    etiqueta: "Acompañamiento",
-    popular: false,
-    detalles: ["Rosas crema y blancas", "Envoltura sobria", "Entrega en domicilio o capilla"],
-  },
+    descripcion: "Arreglo floral fúnebre, coronas y condolencias para acompañar con respeto.",
+    keywords: "corona coronas cruz cruces pesame velorio despedida flores blancas",
+  }),
 
   // ───────────────────────── DETALLES ─────────────────────────
   {
@@ -422,8 +342,6 @@ export const PRODUCTS = [
 export const SUBCATEGORIES = {
   ocasiones: [
     "Solo porque sí",
-    "Recupérate Pronto",
-    "Welcome Baby",
     "Cumpleaños",
     "Aniversario",
     "Graduación",
@@ -431,7 +349,7 @@ export const SUBCATEGORIES = {
     "Flores Amarillas",
     "Novia",
   ],
-  funebre: ["Coronas", "Cruces", "Arreglos sobrios"],
+  funebre: [],
   detalles: ["Chocolates", "Peluches", "Globos"],
 };
 
@@ -441,22 +359,22 @@ export const MAIN_CATEGORIES = [
     id: "ocasiones",
     path: "/ocasiones",
     title: "Ocasiones",
-    description: "Cumpleaños, aniversarios, graduaciones, bienvenidas y más: flores para cada celebración.",
-    imagen: unsplash("1526047932273-341f2a7631f9", 900),
+    description: "Cumpleaños, aniversarios, graduaciones, mamá y más: flores para cada celebración.",
+    imagen: "/images/amor/amor-1.jpeg",
   },
   {
     id: "funebre",
     path: "/funebre",
     title: "Fúnebre",
     description: "Coronas, cruces y arreglos sobrios para acompañar con respeto.",
-    imagen: unsplash("1597848212624-a19eb35e2651", 900),
+    imagen: "/images/funebre/funebre-1.png",
   },
   {
     id: "detalles",
     path: "/detalles",
     title: "Detalles",
     description: "Chocolates, peluches y globos para completar el regalo perfecto.",
-    imagen: unsplash("1549465220-1a8b9238cd48", 900),
+    imagen: "/images/chocolates-ferrero.jpg",
   },
 ];
 
@@ -477,7 +395,7 @@ export const CATEGORY_LABELS = {
   detalles: "Detalles",
 };
 
-export const HERO_IMAGE = unsplash("1487530811176-3780de880c2d", 1400);
+export const HERO_IMAGE = "/images/hero-principal.png";
 export const ABOUT_IMAGE = unsplash("1563241527-3004b7be0ffd", 1000);
 export const FALLBACK_IMAGE = "/images/hero-floral.jpg";
 
@@ -485,12 +403,39 @@ export const FALLBACK_IMAGE = "/images/hero-floral.jpg";
 export const normalize = (str = "") =>
   str.toString().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
+const STOP_WORDS = new Set(["de", "del", "la", "el", "los", "las", "para", "con", "y", "en", "un", "una"]);
+
+/** Genera variantes simples singular/plural para tolerar búsquedas como "rosas"/"rosa" o "flores"/"flor" */
+const tokenVariants = (token) => {
+  const variants = [token];
+  if (token.length > 4 && token.endsWith("es")) variants.push(token.slice(0, -2));
+  else if (token.length > 3 && token.endsWith("s")) variants.push(token.slice(0, -1));
+  return variants;
+};
+
 export function searchProducts(query) {
-  const q = normalize(query.trim());
-  if (!q) return [];
-  return PRODUCTS.filter((p) =>
-    normalize(
-      `${p.nombre} ${p.descripcion} ${p.subcategoria} ${CATEGORY_LABELS[p.categoria]} ${p.etiqueta}`
-    ).includes(q)
-  );
+  const raw = normalize(query.trim());
+  if (!raw) return [];
+
+  const allTokens = raw.split(/\s+/).filter(Boolean);
+  const meaningful = allTokens.filter((t) => !STOP_WORDS.has(t));
+  const tokens = meaningful.length > 0 ? meaningful : allTokens;
+
+  return PRODUCTS.map((p) => {
+    const title = normalize(`${p.nombre} ${p.subcategoria} ${p.etiqueta}`);
+    const body = normalize(
+      `${title} ${p.descripcion} ${CATEGORY_LABELS[p.categoria] || ""} ${p.keywords || ""} ${(p.detalles || []).join(" ")}`
+    );
+
+    const matchesAll = tokens.every((t) => tokenVariants(t).some((v) => body.includes(v)));
+    if (!matchesAll) return null;
+
+    // Prioriza coincidencias en título / subcategoría y productos destacados
+    const titleHits = tokens.filter((t) => tokenVariants(t).some((v) => title.includes(v))).length;
+    const score = titleHits * 10 + (p.popular ? 1 : 0);
+    return { product: p, score };
+  })
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score)
+    .map((item) => item.product);
 }

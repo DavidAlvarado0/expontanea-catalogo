@@ -29,20 +29,20 @@ export default function Home() {
     <>
       {/* ───────── Hero ───────── */}
       <section className="relative bg-brand text-white overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 items-center py-16 sm:py-20 lg:py-24">
-          <div className="relative z-10">
-            <span className="inline-block text-xs font-semibold uppercase tracking-[0.25em] text-white/85 mb-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center py-10 sm:py-14 lg:py-16">
+          <div className="relative z-10 lg:col-span-7 text-center lg:text-left">
+            <span className="inline-block text-[11px] sm:text-xs font-semibold uppercase tracking-[0.15em] sm:tracking-[0.25em] text-white/85 mb-3 sm:mb-4">
               Floristería en San Miguel, El Salvador
             </span>
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1]">
+            <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.1]">
               Detalles que nacen <br className="hidden sm:block" />
               <em className="font-normal italic">del corazón</em>
             </h1>
-            <p className="mt-5 text-base sm:text-lg text-white/90 max-w-lg leading-relaxed">
+            <p className="mt-4 sm:mt-5 text-sm sm:text-lg text-white/90 max-w-lg mx-auto lg:mx-0 leading-relaxed">
               Arreglos florales frescos, coronas y detalles especiales diseñados a mano para expresar lo que
               las palabras no alcanzan.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-6 sm:mt-8 flex flex-wrap justify-center lg:justify-start gap-3">
               <Link
                 to="/ocasiones"
                 className="inline-flex items-center gap-2 bg-white text-brand hover:bg-gray-50 px-6 py-3 rounded-full font-semibold text-sm shadow-lg transition-colors"
@@ -62,13 +62,13 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative">
+          <div className="relative mx-auto w-full max-w-[260px] sm:max-w-sm lg:col-span-5 lg:max-w-[410px]">
             <div className="absolute -inset-4 rounded-[2rem] border border-white/25 hidden lg:block" />
             <img
               src={HERO_IMAGE}
               alt="Arreglo floral de Floristería Expontanea"
               onError={(e) => (e.currentTarget.src = FALLBACK_IMAGE)}
-              className="relative w-full h-72 sm:h-96 lg:h-[460px] object-cover rounded-[1.75rem] shadow-2xl"
+              className="relative w-full aspect-[2/3] object-cover rounded-[1.75rem] shadow-2xl"
             />
           </div>
         </div>

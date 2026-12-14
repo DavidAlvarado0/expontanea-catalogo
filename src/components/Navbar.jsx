@@ -30,22 +30,24 @@ function SearchForm({ className = '', inputClassName = '', initialQuery = '', on
   };
 
   return (
-    <form onSubmit={handleSubmit} role="search" className={`relative ${className}`}>
-      <input
-        type="search"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        placeholder="Buscar rosas, coronas, peluches..."
-        aria-label="Buscar productos"
-        className={`w-full pl-10 pr-20 py-2.5 bg-gray-50 text-sm rounded-full border border-gray-200 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/15 transition-all ${inputClassName}`}
-      />
-      <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-      <button
-        type="submit"
-        className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-brand hover:bg-brand-dark text-white text-xs font-semibold px-3.5 py-1.5 rounded-full transition-colors"
-      >
-        Buscar
-      </button>
+    <form onSubmit={handleSubmit} role="search" className={className}>
+      <div className="relative">
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Buscar rosas, coronas, peluches..."
+          aria-label="Buscar productos"
+          className={`w-full pl-10 pr-20 py-2.5 bg-gray-50 text-sm rounded-full border border-gray-200 text-gray-800 placeholder-gray-400 focus:outline-none focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/15 transition-all ${inputClassName}`}
+        />
+        <Search className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <button
+          type="submit"
+          className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-brand hover:bg-brand-dark text-white text-xs font-semibold px-3.5 py-1.5 rounded-full transition-colors"
+        >
+          Buscar
+        </button>
+      </div>
     </form>
   );
 }
